@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="النظام البنكي البسيط - مشروع P2 تعليمي باستخدام HTML وCSS وJavaScript" />
+    <title>النظام البنكي البسيط | P2</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="العودة إلى الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">ج</span>
+          <span>
+            <strong>حسابي</strong>
+            <small>النظام البنكي البسيط</small>
+          </span>
+        </a>
+        <span class="project-tag">P2 · Simple Banking System</span>
+      </header>
+
+      <main id="top" class="main-content">
+        <section class="intro-section" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">مشروع البرمجة · HTML + CSS + JavaScript</p>
+            <h1 id="page-title">إدارة حسابك في مكان واحد.</h1>
+            <p class="intro-copy">أدخل اسم صاحب الحساب، ثم نفّذ الإيداع والسحب وتابع كل حركة مالية بسهولة.</p>
+          </div>
+          <div class="intro-note">
+            <span class="note-dot"></span>
+            <span>بياناتك محفوظة على هذا المتصفح فقط</span>
+          </div>
+        </section>
+
+        <section class="account-strip" aria-labelledby="account-title">
+          <div class="account-info">
+            <span class="avatar" id="avatarInitial">؟</span>
+            <div>
+              <p class="label" id="account-title">صاحب الحساب</p>
+              <h2 id="accountName">لم يتم إنشاء حساب بعد</h2>
+            </div>
+          </div>
+          <form id="accountForm" class="account-form">
+            <label for="ownerName">الاسم</label>
+            <div class="inline-form">
+              <input id="ownerName" name="ownerName" type="text" maxlength="40" placeholder="مثال: أحمد إيهاب" autocomplete="name" />
+              <button class="button button-primary" type="submit">حفظ الاسم</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="dashboard-grid" aria-label="لوحة الحساب">
+          <article class="balance-card">
+            <div class="card-heading">
+              <span>الرصيد الحالي</span>
+              <span class="status-pill"><span class="status-dot"></span>نشط</span>
+            </div>
+            <div class="balance-value"><span id="balance">0.00</span> <small>ج.م</small></div>
+            <p class="balance-caption">آخر تحديث: <span id="lastUpdated">لم تبدأ أي عملية</span></p>
+            <div class="balance-footer">
+              <div>
+                <span>عدد العمليات</span>
+                <strong id="transactionCount">0</strong>
+              </div>
+              <div>
+                <span>نوع الحساب</span>
+                <strong>توفير</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="action-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">حركة الحساب</p>
+                <h2>إيداع أو سحب</h2>
+              </div>
+              <span class="section-icon" aria-hidden="true">↔</span>
+            </div>
+            <div class="action-tabs" role="tablist" aria-label="نوع العملية">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-type="deposit">إيداع</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-type="withdraw">سحب</button>
+            </div>
+            <form id="transactionForm">
+              <label for="amount">المبلغ</label>
+              <div class="amount-input">
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal" required />
+                <span>ج.م</span>
+              </div>
+              <button id="transactionButton" class="button button-dark button-wide" type="submit">تنفيذ الإيداع</button>
+              <p class="form-hint">يجب أن يكون المبلغ أكبر من صفر.</p>
+            </form>
+          </article>
+        </section>
+
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="section-heading history-heading">
+            <div>
+              <p class="eyebrow">متابعة الحساب</p>
+              <h2 id="history-title">سجل العمليات</h2>
+            </div>
+            <span class="history-count" id="historyLabel">0 عملية</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">العملية</th>
+                  <th scope="col">التاريخ والوقت</th>
+                  <th scope="col">المبلغ</th>
+                  <th scope="col">الرصيد بعد العملية</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr class="empty-row">
+                  <td colspan="4">
+                    <span class="empty-icon" aria-hidden="true">▱</span>
+                    <strong>لا توجد عمليات بعد</strong>
+                    <span>نفّذ أول إيداع أو سحب ليظهر هنا.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>مشروع P2 التعليمي</span>
+        <span>صُنع باستخدام JavaScript بسيط وواضح</span>
+      </footer>
+    </div>
+  </body>
+</html>

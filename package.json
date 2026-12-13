@@ -1,0 +1,8 @@
+{
+  "name": "simplebank-p2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/bank.test.js"
+  }
+}
